@@ -1,0 +1,17 @@
+# Cloudflare Pages project config. See README.md → "Deploy".
+name = "pickd"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+LLM_MODEL = "gemini-2.5-flash-lite"
+DAILY_SEARCH_CAP = "40"
+
+# Anonymous usage analytics. Create the database with:
+#   npx wrangler d1 create pickd-analytics
+# then paste the database_id it prints below.
+[[d1_databases]]
+binding = "DB"
+database_name = "pickd-analytics"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
